@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --bg-overlay: rgba(255, 255, 255, 0.15);
+  --calc-bg: rgba(255, 255, 255, 0.25);
+  --text-color: #222;
+  --display-bg: rgba(255,255,255,0.4);
+  --btn-bg: rgba(255,255,255,0.6);
+}
+
+body.dark {
+  --bg-overlay: rgba(0, 0, 0, 0.4);
+  --calc-bg: rgba(0, 0, 0, 0.5);
+  --text-color: #fff;
+  --display-bg: rgba(0,0,0,0.6);
+  --btn-bg: rgba(255,255,255,0.1);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center center/cover;
+  transition: 0.4s ease;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(10px);
+  z-index: 0;
+}
+
+.calculator {
+  position: relative;
+  z-index: 1;
+  background: var(--calc-bg);
+  backdrop-filter: blur(20px);
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  width: 340px;
+  transition: 0.4s ease;
+}
+
+.display {
+  background: var(--display-bg);
+  color: var(--text-color);
+  padding: 20px;
+  font-size: 32px;
+  text-align: right;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  overflow-x: auto;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  padding: 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 15px;
+  background: var(--btn-bg);
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.operator {
+  background: #ff8a65;
+  color: white;
+}
+
+.equal {
+  background: #4db6ac;
+  color: white;
+  grid-column: span 2;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.clear {
+  background: #ef5350;
+  color: white;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+.theme-toggle button {
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
